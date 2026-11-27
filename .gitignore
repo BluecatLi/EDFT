@@ -1,0 +1,26 @@
+build/
+devel/
+install/
+logs/
+log/
+.vscode/
+.idea/
+*.swp
+*~
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+/tmp/sicad_*.png
+
+# Model assets (stored separately)
+edft_core/model/*
+!edft_core/model/cheezit1/
+edft_core/model/cheezit1/*.png
+!edft_core/model/cheezit1/*_pad.png
+!edft_core/model/cheezit1/top1.png
+
+# Catkin/rospack cache
+rospack_cache_*
+.reference/
+.reference/

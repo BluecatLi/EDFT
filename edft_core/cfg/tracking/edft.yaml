@@ -1,0 +1,21 @@
+invDepth_min_range: 0.2
+invDepth_max_range: 2
+EDF_HISTORY_LENGTH: 100
+REF_HISTORY_LENGTH: 100
+tracking_rate_hz: 100
+patch_size_X: 1
+patch_size_Y: 1
+kernelSize: 5
+MAX_REGISTRATION_POINTS: 1000
+BATCH_SIZE: 500
+MAX_ITERATION: 8
+LSnorm: Huber #l2, Huber
+huber_threshold: 25
+MIN_NUM_EVENTS: 100
+RegProblemType: 1 #( 0 numerical; 1 analytical)
+SAVE_TRAJECTORY: True
+PATH_TO_CAMERA_INTRINSICS: "$(find edft_core)/cfg/tracking/omni.yaml" 
+EDGE_MODE: "canny"
+CREASE_ANGLE_DEG: 30.0
+RERENDER_EVERY_N_FRAMES: 10
+PRINT_PERF: false

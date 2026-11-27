@@ -1,0 +1,40 @@
+<launch>
+  <arg name="output_dir" default="$(env HOME)/.ros/edft" />
+  <arg name="model" default="$(find edft_core)/model/cheezit1/cheezit_edopt.obj" />
+  <arg name="servo_adapter" default="false" />
+  <node if="$(arg servo_adapter)" pkg="edft_core" type="servo_adapter.py" name="edft_servo_adapter" />
+	<rosparam param="/use_sim_time">false</rosparam>
+
+  <node name="edf_generator" pkg="edft_representation" type="edft_representation">
+    <remap from="events" to="/prophesee/camera/cd_events_buffer" />
+    <remap from="camera_info" to="/prophesee/camera_info" />
+    <remap from="field_response" to="/edft/response" />
+
+    <rosparam command="load" file="$(find edft_representation)/cfg/parameters.yaml" />
+  </node>
+
+  <node name="global_timer" pkg="rostopic" type="rostopic" args="pub -s -r 200 /sync std_msgs/Time 'now' ">
+    
+	</node>
+
+	<arg name="calibInfoDirStr" default="$(find edft_core)/calib/evs"/>
+
+	<node name="edft_tracker" pkg="edft_core" type="edft_tracker" output="screen" required="true">
+    <remap from="edf_response" to="/edft/response" />
+    <remap from="stamped_pose" to="/edft_tracking/pose_pub" />
+    <remap from="events_left" to="/prophesee/camera/cd_events_buffer" />
+
+    <rosparam param="dvs_frame_id">"dvs"</rosparam>
+    <rosparam param="world_frame_id">"map"</rosparam>
+  	<rosparam param="calibInfoDir" subst_value="true">$(arg calibInfoDirStr)</rosparam>
+
+    <rosparam command="load" subst_value="true" file="$(find edft_core)/cfg/tracking/edft.yaml" />
+    <param name="PATH_TO_LOAD_MESH" value="$(arg model)" />
+    <param name="PATH_TO_SAVE_TRAJECTORY" value="$(arg output_dir)" />
+	</node>
+
+	<node pkg="rqt_gui" type="rqt_gui" name="rqt_gui"
+    args="--perspective-file $(find edft_core)/edft_system.perspective" />
+
+  <include file="$(find edft_representation)/launch/rosbag_launcher/bobbin/prophesee_calib_info.launch" />
+</launch>

@@ -1,0 +1,13 @@
+<launch>
+  <!-- Publish prophesee camera calibration on predefined ROS topics -->
+  <node name="prophesee_omni_info_pub" pkg="rostopic" type="rostopic"
+    args="pub /prophesee/camera_info sensor_msgs/CameraInfo
+    '{header: {seq: 0, stamp: {secs: 0, nsecs: 0}, frame_id: ''},
+    height: 720, width: 1280, distortion_model: 'plumb_bob',
+    D: [-0.2819, 0, 0, 0.],
+    K: [1163.59, 0, 658.823, 0, 1173.48, 339.619, 0, 0, 1],
+    R: [1, 0, 0, 0, 1, 0, 0, 0, 1],
+    P: [1163.59, 0, 658.823, 0, 0, 1173.48, 339.619, 0, 0, 0, 1, 0],
+    binning_x: 0, binning_y: 0,
+    roi: {x_offset: 0, y_offset: 0, height: 0, width: 0, do_rectify: false} }' -r 1000" />
+</launch>

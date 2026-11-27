@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>edft_representation</name>
+  <version>0.0.0</version>
+  <description>Event distance field generation from a fixed event window</description>
+  <maintainer email="kang-yufan@g.ecc.u-tokyo.jp">Yufan Kang</maintainer>
+  <author>Yi Zhou (upstream ESVO)</author>
+  <license>GPLv3</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <buildtool_depend>catkin_simple</buildtool_depend>
+
+  <depend>roscpp</depend>
+  <depend>eigen_catkin</depend>
+  <depend>sensor_msgs</depend>
+  <depend>cv_bridge</depend>
+  <depend>image_transport</depend>
+  <depend>glog_catkin</depend>
+  <depend>gflags_catkin</depend>
+  <depend>dvs_msgs</depend>
+  <export>
+  </export>
+</package>

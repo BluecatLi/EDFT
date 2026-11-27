@@ -1,0 +1,7 @@
+start_time_sec: 0
+start_time_nsec: 0
+event_accumulate_number: 20000
+use_adaptive_kernel: true
+min_kernel_radius: 3
+max_kernel_radius: 5
+kernel_target_pixels: 8
